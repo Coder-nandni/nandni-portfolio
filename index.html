@@ -234,9 +234,8 @@
   }
   .connect-form .form-error.show{display:block}
   .form-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .form-actions .btn{flex:1 1 220px;justify-content:center;cursor:pointer}
-  .btn.email-btn{border-color:rgba(88,166,255,.55);color:#bcd9ff}
-  .btn.email-btn:hover{border-color:var(--cyan)}
+  .form-actions .btn{flex:1 1 220px;justify-content:center;cursor:pointer;font-family:var(--mono)}
+  .form-actions .btn[disabled]{opacity:.6;cursor:wait;transform:none}
   .connect-form .form-note{font-size:13.5px;color:var(--dim);margin:16px 0 0;text-align:center;max-width:none}
   .connect-form .form-status{
     display:none;font-family:var(--mono);font-size:13px;color:#b7e4c7;
@@ -604,10 +603,9 @@
             </div>
             <p class="form-error" id="connect-error" role="alert"></p>
             <div class="form-actions">
-              <button class="btn primary" type="submit" name="channel" value="whatsapp">Send on WhatsApp ↗</button>
-              <button class="btn email-btn" type="submit" name="channel" value="email">Send via Email ↗</button>
+              <button class="btn primary" type="submit" id="connect-submit">Send Message →</button>
             </div>
-            <p class="form-note">Your message opens ready to send in WhatsApp or your mail app — just press send there.</p>
+            <p class="form-note">Your message goes straight to my inbox — nothing else opens.</p>
             <p class="form-status" id="connect-status" aria-live="polite"></p>
           </div>
         </form>
@@ -720,7 +718,7 @@
     })();
   }
 
-  /* connect form: hands the message to WhatsApp or the visitor's mail app */
+  /* connect form: sends straight to Nandni's inbox, nothing else opens */
   var connectForm = document.getElementById("connect-form");
   if(connectForm){
     var nameInput = document.getElementById("connect-name");
@@ -728,6 +726,9 @@
     var messageInput = document.getElementById("connect-message");
     var formError = document.getElementById("connect-error");
     var formStatus = document.getElementById("connect-status");
+    var submitBtn = document.getElementById("connect-submit");
+    var submitLabel = submitBtn ? submitBtn.textContent : "Send Message →";
+    var sending = false;
 
     [nameInput, emailInput, messageInput].forEach(function(input){
       input.addEventListener("input", function(){
@@ -738,17 +739,27 @@
     });
 
     function showError(input, text){
-      input.setAttribute("aria-invalid", "true");
+      if(input){
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+      }
       formError.textContent = "! " + text;
       formError.classList.add("show");
       formStatus.classList.remove("show");
       formStatus.textContent = "";
-      input.focus();
+    }
+
+    function setSending(on){
+      sending = on;
+      if(submitBtn){
+        submitBtn.disabled = on;
+        submitBtn.textContent = on ? "Sending…" : submitLabel;
+      }
     }
 
     connectForm.addEventListener("submit", function(e){
       e.preventDefault();
-      var channel = (e.submitter && e.submitter.value) || "whatsapp";
+      if(sending) return;
       var name = nameInput.value.trim();
       var email = emailInput.value.trim();
       var message = messageInput.value.trim();
@@ -761,26 +772,37 @@
       }
       if(!message){ showError(messageInput, "Please write a message."); return; }
 
-      var body = "Hi Nandni,\n\n" + message + "\n\n— " + name + "\nEmail: " + email;
+      formError.classList.remove("show");
+      formError.textContent = "";
+      formStatus.classList.remove("show");
+      formStatus.textContent = "";
+      setSending(true);
 
-      if(channel === "email"){
-        var subject = "Portfolio enquiry from " + name;
-        window.location.href = "mailto:nandni141144149@gmail.com"
-          + "?subject=" + encodeURIComponent(subject)
-          + "&body=" + encodeURIComponent(body);
-        formStatus.textContent = "✓ Opening your mail app with the message ready to send…";
+      fetch("https://formsubmit.co/ajax/nandni141144149@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: "Portfolio enquiry from " + name,
+          _template: "table"
+        })
+      }).then(function(res){
+        if(!res.ok) throw new Error("send failed");
+        return res.json().catch(function(){ return {}; });
+      }).then(function(){
+        setSending(false);
+        connectForm.reset();
+        formStatus.textContent = "✓ Message sent! I'll get back to you soon.";
         formStatus.classList.add("show");
-      } else {
-        var waUrl = "https://wa.me/918198837746?text=" + encodeURIComponent(body);
-        var opened = window.open(waUrl, "_blank", "noopener");
-        if(opened){
-          formStatus.textContent = "✓ Opening WhatsApp with your message ready to send…";
-        } else {
-          formStatus.innerHTML = '✓ Your message is ready — <a href="' + waUrl
-            + '" target="_blank" rel="noopener">tap here to open WhatsApp</a>.';
-        }
-        formStatus.classList.add("show");
-      }
+      }).catch(function(){
+        setSending(false);
+        showError(null, "Sorry, the message couldn't be sent right now. Please try again in a moment, or reach me on LinkedIn below.");
+      });
     });
   }
 
