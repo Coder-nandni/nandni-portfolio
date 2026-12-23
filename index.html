@@ -1,189 +1,685 @@
-
+<!doctype html>
 <html lang="en">
 <head>
-	<title>Nandni | Full Stack Web Developer</title>
-  <meta charset="UTF-8">
-  <title>Nandni | Full Stack Developer</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Nandni Kumari — Full Stack & React Native Developer. Software Developer at Cyberxel, Ludhiana." />
+<link rel="icon" href="data:," />
+<title>Nandni Kumari — Full Stack & React Native Developer</title>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0d1117; --panel:#11161f; --panel2:#161b26;
+    --line:#232a36; --line2:#2d3646;
+    --text:#e6edf3; --muted:#9aa7b8; --dim:#6e7b8d;
+    --green:#3fb950; --green2:#2ea043; --cyan:#58a6ff; --purple:#bc8cff;
+    --orange:#ffa657; --pink:#ff7b9c; --yellow:#e3b341;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background-image:
+      radial-gradient(900px 480px at 85% -10%,rgba(88,166,255,.09),transparent 60%),
+      radial-gradient(700px 420px at -10% 30%,rgba(63,185,80,.06),transparent 60%);
+  }
+  ::selection{background:rgba(88,166,255,.35)}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--mono)}
 
+  /* ---------- nav: editor tabs ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;background:rgba(10,14,20,.88);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:58px}
+  .logo{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--text);white-space:nowrap}
+  .logo:hover{text-decoration:none}
+  .logo .prompt{color:var(--green)}
+  .logo .cursor{display:inline-block;width:8px;height:16px;background:var(--green);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  nav.tabs{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  nav.tabs a{
+    font-family:var(--mono);font-size:13.5px;color:var(--muted);
+    padding:10px 13px;border-radius:8px 8px 0 0;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.tabs a .n{color:var(--green);margin-right:5px;font-size:12px}
+  nav.tabs a:hover{color:var(--text);text-decoration:none;background:var(--panel)}
+  nav.tabs a.active{color:var(--text);background:var(--panel);box-shadow:inset 0 -2px 0 var(--green)}
+  .burger{
+    display:none;margin-left:auto;background:var(--panel);color:var(--text);
+    border:1px solid var(--line2);border-radius:8px;min-width:44px;min-height:44px;
+    font-family:var(--mono);font-size:17px;cursor:pointer;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;
+    color:#b7e4c7;background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.35);
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+  .hello{font-family:var(--mono);color:var(--green);font-size:15px;margin:0 0 10px}
+  h1{font-size:clamp(38px,6vw,58px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;font-weight:800}
+  .role{font-size:clamp(20px,3.4vw,29px);font-weight:700;color:var(--muted);margin:0 0 18px;min-height:1.35em}
+  .role .typed{color:var(--cyan)}
+  .role .caret{display:inline-block;width:3px;height:1em;background:var(--cyan);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  .lede{color:var(--muted);font-size:16.5px;max-width:34em;margin:0 0 28px}
+  .lede strong{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;font-weight:600;
+    padding:12px 20px;border-radius:9px;min-height:46px;border:1px solid var(--line2);
+    color:var(--text);background:var(--panel);transition:border-color .15s,background .15s,transform .15s;
+  }
+  .btn:hover{text-decoration:none;border-color:var(--cyan);transform:translateY(-1px)}
+  .btn.primary{background:var(--green2);border-color:var(--green2);color:#fff}
+  .btn.primary:hover{background:var(--green);border-color:var(--green)}
+  .meta{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+  .meta span b{color:var(--muted);font-weight:600}
+
+  /* terminal window */
+  .window{
+    background:var(--bg2);border:1px solid var(--line2);border-radius:var(--radius);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;
+  }
+  .window-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--panel);
+    border-bottom:1px solid var(--line);
+  }
+  .tl{width:12px;height:12px;border-radius:50%}
+  .tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
+  .window-title{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-left:8px}
+  .term{padding:20px 20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.85;min-height:308px;white-space:pre-wrap;word-break:break-word}
+  .term .p{color:var(--green)} .term .cmd{color:var(--text)} .term .out{color:var(--muted)}
+  .term .k{color:var(--purple)} .term .s{color:var(--orange)} .term .f{color:var(--cyan)} .term .c{color:var(--dim)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;scroll-margin-top:64px}
+  section + section{border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 8px;flex-wrap:wrap}
+  .sec-head .num{font-family:var(--mono);color:var(--green);font-size:15px}
+  h2{font-size:clamp(26px,4vw,34px);margin:0;letter-spacing:-.01em}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);min-width:40px;align-self:center}
+  .sec-sub{color:var(--muted);margin:0 0 34px;max-width:44em}
+  .comment{font-family:var(--mono);color:var(--dim);font-size:13.5px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .about-grid p{color:var(--muted);margin:0 0 16px;font-size:16px}
+  .about-grid p strong{color:var(--text)}
+  .fact-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+  .fact-list li{display:flex;gap:12px;color:var(--muted);font-size:15px}
+  .fact-list .arrow{color:var(--green);font-family:var(--mono);flex:none}
+  .fact-list b{color:var(--text);font-weight:600}
+  .code{padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+  .code .k{color:var(--purple)} .code .s{color:var(--orange)} .code .f{color:var(--cyan)}
+  .code .prop{color:#79c0ff} .code .punct{color:var(--muted)} .code .bool{color:var(--pink)}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill-card h3{margin:0 0 4px;font-size:16px;font-family:var(--mono)}
+  .skill-card h3 .path{color:var(--dim);font-weight:400}
+  .skill-card .desc{color:var(--dim);font-size:13.5px;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:var(--mono);font-size:13px;color:#c9d6e3;background:var(--bg2);
+    border:1px solid var(--line2);border-radius:7px;padding:6px 11px;
+  }
+  .chip::before{content:"▸ ";color:var(--green);font-size:11px}
+  .skill-card.wide{grid-column:1/-1}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .proj{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s;
+  }
+  .proj:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .proj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .folder{color:var(--cyan);flex:none}
+  .proj-links{display:flex;gap:6px}
+  .proj-links a{
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line2);
+    border-radius:7px;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px;background:var(--bg2);
+  }
+  .proj-links a:hover{color:var(--green);border-color:var(--green);text-decoration:none}
+  .proj-label{
+    font-family:var(--mono);font-size:12.5px;color:var(--dim);border:1px dashed var(--line2);
+    border-radius:7px;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;background:var(--bg2);
+  }
+  .proj h3{margin:0 0 8px;font-size:19px}
+  .proj p{color:var(--muted);font-size:15px;margin:0 0 18px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--orange)}
+  .tag + .tag::before{content:"· ";color:var(--dim)}
+
+  /* experience */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line2)}
+  .t-item{position:relative;padding:0 0 34px 40px}
+  .t-item:last-child{padding-bottom:4px}
+  .t-item::before{
+    content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--green);
+  }
+  .t-item.past::before{border-color:var(--dim)}
+  .t-when{font-family:var(--mono);font-size:13px;color:var(--green)}
+  .t-item.past .t-when{color:var(--dim)}
+  .t-item h3{margin:4px 0 2px;font-size:18px}
+  .t-org{color:var(--cyan);font-weight:600;font-size:15px}
+  .t-item p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:46em}
+  .t-points{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;max-width:46em}
+  .t-points li{display:flex;gap:11px;color:var(--muted);font-size:15px}
+  .t-points .arrow{color:var(--green);font-family:var(--mono);flex:none}
+  .t-points b{color:var(--text);font-weight:600}
+  .sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+  .info-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .info-card h3{margin:0 0 14px;font-size:15px;font-family:var(--mono);color:var(--text)}
+  .info-card h3 .hash{color:var(--green)}
+  .info-card ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .info-card li{color:var(--muted);font-size:15px}
+  .info-card li b{color:var(--text);font-weight:600;display:block}
+  .info-card li span{font-size:14px;color:var(--dim);font-family:var(--mono)}
+
+  /* contact */
+  .contact-box{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:44px 32px;text-align:center;
+  }
+  .contact-box .comment{display:block;margin-bottom:12px}
+  .contact-box h2{margin-bottom:14px}
+  .contact-box p{color:var(--muted);max-width:38em;margin:0 auto 28px}
+  .contact-box .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:26px 0 34px}
+  .foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--dim)}
+  .foot a{color:var(--muted);padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+
+  /* Content is always visible; reveal only adds a gentle rise when JS runs.
+     The hidden state is applied by script (.pre) so no-JS / screenshot /
+     print renders never show blank sections. */
+  .reveal{transition:opacity .55s ease,transform .55s ease}
+  .reveal.pre{transform:translateY(10px)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero{padding:48px 0 48px}
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .skills-grid,.proj-grid,.sub-grid{grid-template-columns:1fr}
+    .term{min-height:0}
+    nav.tabs{
+      display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;
+      background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px 16px;gap:4px;
+    }
+    nav.tabs.open{display:flex}
+    nav.tabs a{border-radius:8px;padding:12px 14px}
+    .burger{display:inline-flex;align-items:center;justify-content:center}
+    .contact-box{padding:34px 20px}
+    section{padding:48px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar">
-  <div class="logo">Nandni</div>
-
-  <ul id="menu">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-</nav>
-
-
-<!-- Hero -->
-<section id="home" class="hero">
-  <div class="hero-text">
-    <h1>Hi, I'm <span>Nandni</span></h1>
-    <h3>Full Stack Web Development Trainee</h3>
-    <p>I build modern, responsive and user-friendly web applications.<br>I am actively looking for internship / entry-level opportunities.</br></p>
-    <a href="#contact" class="btn">Hire Me</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="prompt">~/</span>nandni<span class="cursor" aria-hidden="true"></span></a>
+    <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#about"><span class="n">01.</span>about</a>
+      <a href="#skills"><span class="n">02.</span>skills</a>
+      <a href="#projects"><span class="n">03.</span>projects</a>
+      <a href="#experience"><span class="n">04.</span>experience</a>
+      <a href="#contact"><span class="n">05.</span>contact</a>
+    </nav>
   </div>
+</header>
 
-  <div class="hero-img">
-    <img src="profile.jpg" alt="Nandni">
-  </div>
-  <div class="floating-icons">
-  <span>HTML</span><span>CSS</span><span>JS</span><span>PHP</span><span>SQL</span>
-</div>
+<main id="top">
 
-</section>
-<a href="resume.pdf" class="btn">Download Resume</a>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot"></span>open to Full Stack / Frontend / React Native roles</span>
+        <p class="hello">$ whoami</p>
+        <h1>Nandni Kumari</h1>
+        <p class="role"><span class="typed" id="typed">Full Stack Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede">
+          Software Developer at <strong>Cyberxel, Ludhiana</strong>, building web and mobile
+          products across the stack — from React interfaces and REST APIs to
+          Laravel backends and React Native apps.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">./view-projects</a>
+          <a class="btn" href="https://github.com/Coder-nandni" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/nandni-kumari-a172302a5" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="meta">
+          <span><b>location:</b> Ludhiana, Punjab, India</span>
+          <span><b>open to:</b> Delhi · Gurugram · Noida · Bengaluru</span>
+        </div>
+      </div>
 
-<!-- About -->
-<section id="about" class="section">
-  <h2>About Me</h2>
-  <p>
-    I am a BCA 3rd year student and aspiring Full Stack Web Developer with
-    hands-on experience in HTML, CSS, JavaScript, Bootstrap, PHP, MySQL and GitHub.
-    Currently undergoing Full Stack Web Development training and actively building
-    responsive, real-world web projects. I have also participated in a hackathon
-    where I worked on an AI-based Face Recognition Attendance System.
-  </p>
-</section>
-
-<!-- Skills -->
-<section id="skills" class="section dark">
-  <h2>Technical Skills</h2>
-
-  <div class="skill-box">
-    <h3>Frontend</h3>
-    <div class="skill">
-      <span>HTML</span>
-      <div class="bar"><div class="fill html"></div></div>
-    </div>
-    <div class="skill">
-      <span>CSS / Responsive</span>
-      <div class="bar"><div class="fill css"></div></div>
-    </div>
-    <div class="skill">
-      <span>JavaScript</span>
-      <div class="bar"><div class="fill js"></div></div>
-    </div>
-    <div class="skill">
-      <span>Bootstrap</span>
-      <div class="bar"><div class="fill bs"></div></div>
+      <div class="window" aria-label="Terminal introduction">
+        <div class="window-bar">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="window-title">nandni@portfolio: ~</span>
+        </div>
+        <div class="term" id="term" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 
-  <div class="skill-box">
-    <h3>Backend & Tools</h3>
-    <div class="skill">
-      <span>PHP</span>
-      <div class="bar"><div class="fill php"></div></div>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">01.</span><h2>About</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal"><span class="comment">// a little about who is behind the code</span></p>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I'm a <strong>Full Stack &amp; React Native Developer</strong> currently working as a
+            <strong>Software Developer at Cyberxel in Ludhiana</strong>. My work spans the whole
+            product: responsive frontends with React, backends with Node.js, Express, PHP and
+            Laravel, databases like MySQL and MongoDB, and mobile apps with React Native.
+          </p>
+          <p>
+            Before Cyberxel, I spent a year as a <strong>Full Stack Web Developer Intern at
+            HB Infotech Solutions</strong>, and completed my <strong>BCA in 2026</strong> from
+            Devki Devi Jain Memorial College for Women, Ludhiana. I like building complete,
+            usable systems — management dashboards, NGO platforms, city problem trackers —
+            and shipping them end to end.
+          </p>
+          <ul class="fact-list">
+            <li><span class="arrow">▸</span><span><b>Currently:</b> Software Developer, Cyberxel (since Jul 2026)</span></li>
+            <li><span class="arrow">▸</span><span><b>Education:</b> BCA, 2026 — Devki Devi Jain Memorial College for Women, Ludhiana</span></li>
+            <li><span class="arrow">▸</span><span><b>Based in:</b> Ludhiana, Punjab, India</span></li>
+            <li><span class="arrow">▸</span><span><b>Open to:</b> Full Stack / Frontend / React Native roles in Delhi, Gurugram, Noida &amp; Bengaluru</span></li>
+          </ul>
+        </div>
+        <div class="window reveal">
+          <div class="window-bar">
+            <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+            <span class="window-title">developer.js</span>
+          </div>
+          <div class="code"><span class="k">const</span> <span class="f">developer</span> <span class="punct">= {</span>
+  <span class="prop">name</span><span class="punct">:</span> <span class="s">"Nandni Kumari"</span><span class="punct">,</span>
+  <span class="prop">role</span><span class="punct">:</span> <span class="s">"Full Stack &amp; React Native Developer"</span><span class="punct">,</span>
+  <span class="prop">company</span><span class="punct">:</span> <span class="s">"Cyberxel, Ludhiana"</span><span class="punct">,</span>
+  <span class="prop">stack</span><span class="punct">: [</span><span class="s">"React"</span><span class="punct">,</span> <span class="s">"Node.js"</span><span class="punct">,</span>
+          <span class="s">"Laravel"</span><span class="punct">,</span> <span class="s">"React Native"</span><span class="punct">,</span>
+          <span class="s">"MySQL"</span><span class="punct">,</span> <span class="s">"MongoDB"</span><span class="punct">],</span>
+  <span class="prop">education</span><span class="punct">:</span> <span class="s">"BCA, 2026"</span><span class="punct">,</span>
+  <span class="prop">openToWork</span><span class="punct">:</span> <span class="bool">true</span>
+<span class="punct">};</span></div>
+        </div>
+      </div>
     </div>
-    <div class="skill">
-      <span>MySQL / Database</span>
-      <div class="bar"><div class="fill mysql"></div></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">02.</span><h2>Skills</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal"><span class="comment">// the toolbox I build with, day to day</span></p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3><span class="path">~/</span>frontend</h3>
+          <p class="desc">Interfaces that are fast, responsive and clean.</p>
+          <div class="chips">
+            <span class="chip">React.js</span><span class="chip">JavaScript</span>
+            <span class="chip">HTML5</span><span class="chip">CSS3</span>
+            <span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span>
+            <span class="chip">AJAX</span><span class="chip">jQuery</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="path">~/</span>backend</h3>
+          <p class="desc">APIs and server-side logic behind the product.</p>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express.js</span>
+            <span class="chip">PHP</span><span class="chip">Laravel</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="path">~/</span>mobile</h3>
+          <p class="desc">Cross-platform apps from a single codebase.</p>
+          <div class="chips">
+            <span class="chip">React Native</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="path">~/</span>database &amp; tools</h3>
+          <p class="desc">Data, version control and the daily workflow.</p>
+          <div class="chips">
+            <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+            <span class="chip">Git</span><span class="chip">GitHub</span>
+            <span class="chip">VS Code</span><span class="chip">Postman</span>
+            <span class="chip">WordPress</span>
+          </div>
+        </div>
+        <div class="skill-card wide reveal">
+          <h3><span class="path">~/</span>qa, testing &amp; ocr</h3>
+          <p class="desc">Quality work from my current role at Cyberxel, alongside development.</p>
+          <div class="chips">
+            <span class="chip">QA Tasks</span><span class="chip">Software Testing</span>
+            <span class="chip">OCR</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="skill">
-      <span>GitHub</span>
-      <div class="bar"><div class="fill git"></div></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">03.</span><h2>Projects</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal"><span class="comment">// selected work — systems built end to end</span></p>
+      <div class="proj-grid">
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div class="proj-links">
+              <a href="https://coder-nandni.github.io/UrbanSolve" target="_blank" rel="noopener">live ↗</a>
+            </div>
+          </div>
+          <h3>UrbanSolve</h3>
+          <p>A city problem management system where civic issues can be reported, tracked and managed through a structured workflow — built and deployed live.</p>
+          <div class="tags"><span class="tag">Web App</span><span class="tag">Management System</span><span class="tag">Live</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div class="proj-links">
+              <a href="https://github.com/Coder-nandni/SheCanFoundation" target="_blank" rel="noopener">github ↗</a>
+            </div>
+          </div>
+          <h3>SheCan Foundation</h3>
+          <p>An NGO management system for SheCan Foundation, organising the foundation's operations and records in one place.</p>
+          <div class="tags"><span class="tag">Web App</span><span class="tag">NGO Management</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span class="proj-label">private / client work</span>
+          </div>
+          <h3>Designer Anjali Studio</h3>
+          <p>A boutique management dashboard for Designer Anjali Studio, bringing the studio's day-to-day management into a single admin view.</p>
+          <div class="tags"><span class="tag">Dashboard</span><span class="tag">Boutique Management</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div class="proj-links">
+              <a href="https://github.com/Coder-nandni/laravel-domains-project" target="_blank" rel="noopener">github ↗</a>
+            </div>
+          </div>
+          <h3>Domain &amp; Hosting Management System</h3>
+          <p>A Laravel-based system to manage domains and hosting — tracking registrations, renewals and hosting details from one dashboard.</p>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">Management System</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div class="proj-links">
+              <a href="https://beta.savjc.com" target="_blank" rel="noopener">live ↗</a>
+            </div>
+          </div>
+          <h3>Shree Atam Vallabh Jain College (SAVJC) Website</h3>
+          <p>Built the website for Shree Atam Vallabh Jain College (SAVJC), Ludhiana — live at beta.savjc.com.</p>
+          <div class="tags"><span class="tag">Website</span><span class="tag">College</span><span class="tag">Live</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <svg class="folder" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span class="proj-label">private / client work</span>
+          </div>
+          <h3>Sales Management Software — Bath Valley</h3>
+          <p>Sales management software built for Bath Valley to manage sales operations in one place.</p>
+          <div class="tags"><span class="tag">Software</span><span class="tag">Sales Management</span></div>
+        </article>
+
+      </div>
     </div>
-    <div class="skill">
-      <span>Canva</span>
-      <div class="bar"><div class="fill canva"></div></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">04.</span><h2>Experience</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal"><span class="comment">// git log --oneline career</span></p>
+
+      <ol class="timeline">
+        <li class="t-item reveal">
+          <span class="t-when">Jul 2026 — Present</span>
+          <h3>Software Developer</h3>
+          <span class="t-org">Cyberxel · Ludhiana</span>
+          <p>Working across Full Stack and React Native development — building web products and mobile apps, from frontend interfaces to backend APIs and databases.</p>
+          <ul class="t-points">
+            <li><span class="arrow">▸</span><span><b>QA tasks:</b> also assigned quality assurance work alongside development</span></li>
+            <li><span class="arrow">▸</span><span><b>OCR:</b> worked on OCR (optical character recognition) tasks</span></li>
+            <li><span class="arrow">▸</span><span><b>Software testing:</b> tested software as part of the role</span></li>
+          </ul>
+        </li>
+        <li class="t-item past reveal">
+          <span class="t-when">Jun 2025 — Jun 2026</span>
+          <h3>Full Stack Web Developer Intern</h3>
+          <span class="t-org">HB Infotech Solutions · Ludhiana</span>
+          <p>A year of hands-on full stack web development — building and maintaining web applications across frontend and backend.</p>
+        </li>
+      </ol>
+
+      <div class="sub-grid">
+        <div class="info-card reveal">
+          <h3><span class="hash">#</span> education</h3>
+          <ul>
+            <li>
+              <b>BCA — Bachelor of Computer Applications</b>
+              Devki Devi Jain Memorial College for Women, Ludhiana
+              <span>completed 2026</span>
+            </li>
+          </ul>
+        </div>
+        <div class="info-card reveal">
+          <h3><span class="hash">#</span> achievements</h3>
+          <ul>
+            <li>
+              <b>Top 15 — CodeCrafter 3.0</b>
+              CT University
+              <span>2026</span>
+            </li>
+            <li>
+              <b>BYTEVERSE 1.0 — Participant</b>
+              Hackathon
+              <span>2025</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <span class="comment">// 05. what's next?</span>
+        <h2>Let's build something</h2>
+        <p>
+          I'm open to Full Stack, Frontend and React Native roles in
+          Delhi, Gurugram, Noida and Bengaluru. The fastest way to reach me is
+          LinkedIn — or take a look at my code on GitHub first.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.linkedin.com/in/nandni-kumari-a172302a5" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Coder-nandni" target="_blank" rel="noopener">github.com/Coder-nandni ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Nandni Kumari · Ludhiana, Punjab, India</span>
+    <span>
+      <a href="https://github.com/Coder-nandni" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/nandni-kumari-a172302a5" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="#top">back to top ↑</a>
+    </span>
   </div>
-</section>
-
-
-<!-- Experience -->
-<section id="experience" class="section">
-  <h2>Experience & Projects</h2>
-
-  <div class="card">
-  <h3>Full Stack Web Development Trainee</h3>
-  <p>2025 – Present</p>
-  <ul>
-    <li>Developed responsive websites using HTML, CSS, JavaScript & Bootstrap</li>
-    <li>Worked with PHP & MySQL for backend and database management</li>
-    <li>Used GitHub for version control and collaboration</li>
-    <li>Built multiple mini projects to strengthen practical skills</li>
-  </ul>
-</div>
-
-
-  <div class="card">
-    <h3>Hackathon – AI Face Recognition Attendance System</h3>
-    <p>Oct 2025</p>
-    <ul>
-      <li>Developed AI-based attendance automation system</li>
-      <li>Worked on face detection & recognition concepts</li>
-      <li>Improved teamwork, problem-solving & presentation skills</li>
-    </ul>
-  </div>
-</section>
-<section id="projects" class="section">
-  <h2>Projects</h2>
-
-  <div class="project-grid">
-    <div class="project-card">
-      <h3>🏠 Home Constructor Website</h3>
-      <p>A responsive construction service website developed using HTML, CSS, Bootstrap .</p>
-      <a href="https://coder-nandni.github.io/home-constructor/" class="btn">Live Demo</a>
-    </div>
-
-    <div class="project-card">
-      <h3>AI Face Recognition Attendance</h3>
-      <p>Hackathon project based on AI face recognition system.</p>
-      <a href="#" class="btn">View Details</a>
-    </div>
-
-    <div class="project-card">
-      <h3>Mini Web Projects</h3>
-      <p>Multiple responsive frontend & backend mini projects.</p>
-      <a href="#" class="btn">GitHub</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- Contact -->
-<section id="contact" class="section dark">
-  <h2>Contact Me</h2>
-
-  <form class="contact-form" onsubmit="sendWhatsApp(event)">
-    <input type="text" placeholder="Your Name" required>
-    <input type="email" placeholder="Your Email" required>
-    <textarea placeholder="Your Message"></textarea>
-    <button type="submit" class="btn">Send Message</button>
-  </form>
-
-  <div class="social-links">
-  <a href="https://github.com/coder-nandni" target="_blank">
-    <i class="fab fa-github"></i>
-  </a>
-
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID" target="_blank">
-    <i class="fab fa-linkedin"></i>
-  </a>
-</div>
-
-</section>
-
-
-<footer >
-  <p>© 2026 Nandni | Designed & Developed by Me 💙</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* mobile nav */
+  var burger = document.getElementById("burger");
+  var tabs = document.getElementById("tabs");
+  burger.addEventListener("click", function(){
+    var open = tabs.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.textContent = open ? "✕" : "☰";
+  });
+  tabs.addEventListener("click", function(e){
+    if(e.target.closest("a")){
+      tabs.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+      burger.textContent = "☰";
+    }
+  });
+
+  /* rotating role */
+  var roles = ["Full Stack Developer","React Native Developer","Frontend Developer","Software Developer @ Cyberxel"];
+  var typed = document.getElementById("typed");
+  if(!reduced){
+    var ri = 0, ci = roles[0].length, deleting = false;
+    (function tick(){
+      var word = roles[ri];
+      if(!deleting){
+        if(ci < word.length){ ci++; typed.textContent = word.slice(0,ci); setTimeout(tick, 55); }
+        else { deleting = true; setTimeout(tick, 2100); }
+      } else {
+        if(ci > 0){ ci--; typed.textContent = word.slice(0,ci); setTimeout(tick, 28); }
+        else { deleting = false; ri = (ri+1) % roles.length; setTimeout(tick, 350); }
+      }
+    })();
+  }
+
+  /* terminal typing */
+  var lines = [
+    {t:"cmd", text:"whoami"},
+    {t:"out", text:"nandni-kumari — full stack & react native developer"},
+    {t:"cmd", text:"cat current-role.txt"},
+    {t:"out", text:"Software Developer @ Cyberxel, Ludhiana (since Jul 2026)"},
+    {t:"cmd", text:"ls skills/"},
+    {t:"out", text:"react  node  laravel  react-native  mysql  mongodb"},
+    {t:"cmd", text:"./hire-me --location \"Delhi | Gurugram | Noida | Bengaluru\""},
+    {t:"ok",  text:"✓ ready to build. let's talk → linkedin.com/in/nandni-kumari-a172302a5"}
+  ];
+  var term = document.getElementById("term");
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function lineHTML(l, partial){
+    var text = esc(partial !== undefined ? partial : l.text);
+    if(l.t === "cmd") return '<span class="p">nandni@portfolio:~$</span> <span class="cmd">' + text + "</span>";
+    if(l.t === "ok")  return '<span class="p">' + text + "</span>";
+    return '<span class="out">' + text + "</span>";
+  }
+  function renderAll(){
+    term.innerHTML = lines.map(function(l){return lineHTML(l);}).join("\n")
+      + '\n<span class="p">nandni@portfolio:~$</span> <span class="cmd">▊</span>';
+  }
+  if(reduced){
+    renderAll();
+  } else {
+    var li = 0, done = [];
+    (function nextLine(){
+      if(li >= lines.length){ renderAll(); return; }
+      var l = lines[li];
+      if(l.t !== "cmd"){
+        done.push(lineHTML(l));
+        term.innerHTML = done.join("\n");
+        li++; setTimeout(nextLine, 320);
+        return;
+      }
+      var i = 0;
+      (function typeChar(){
+        term.innerHTML = done.concat([lineHTML(l, l.text.slice(0,i))]).join("\n");
+        if(i < l.text.length){ i++; setTimeout(typeChar, 34); }
+        else { done.push(lineHTML(l)); li++; setTimeout(nextLine, 260); }
+      })();
+    })();
+  }
+
+  /* scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.remove("pre"); en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08, rootMargin: "0px 0px 60px 0px"});
+    revealEls.forEach(function(el){
+      /* Only hide elements still below the fold; anything already on
+         screen (or in a full-page capture) stays visible. */
+      if(el.getBoundingClientRect().top > window.innerHeight){ el.classList.add("pre"); }
+      io.observe(el);
+    });
+    /* Safety net: never leave content hidden. */
+    setTimeout(function(){
+      revealEls.forEach(function(el){ el.classList.remove("pre"); el.classList.add("in"); });
+    }, 4000);
+  }
+
+  /* active nav tab */
+  var navLinks = {};
+  tabs.querySelectorAll("a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)] = a; });
+  if("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove("active"); });
+          var link = navLinks[en.target.id];
+          if(link) link.classList.add("active");
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    ["about","skills","projects","experience","contact"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) so.observe(el);
+    });
+  }
+})();
+</script>
 </body>
 </html>
-
