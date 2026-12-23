@@ -203,6 +203,48 @@
   .contact-box h2{margin-bottom:14px}
   .contact-box p{color:var(--muted);max-width:38em;margin:0 auto 28px}
   .contact-box .cta{justify-content:center}
+  .connect-form{
+    max-width:640px;margin:0 auto 30px;text-align:left;background:var(--bg2);
+    border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;
+  }
+  .connect-form .window-bar{margin-bottom:0}
+  .connect-form-body{padding:24px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  .field label{
+    display:block;font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:8px;
+  }
+  .field label .prompt{color:var(--green)}
+  .field label .req{color:var(--pink)}
+  .field input,.field textarea{
+    width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:9px;
+    color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;
+    padding:12px 14px;min-height:48px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field textarea{resize:vertical;min-height:132px}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+  .field input:focus,.field textarea:focus{
+    border-color:var(--cyan);box-shadow:0 0 0 3px rgba(88,166,255,.18);
+  }
+  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--pink)}
+  .connect-form .form-error{
+    display:none;font-family:var(--mono);font-size:13px;color:#ffb3c2;
+    background:rgba(255,123,156,.09);border:1px solid rgba(255,123,156,.35);
+    border-radius:8px;padding:10px 13px;margin:0 0 16px;
+  }
+  .connect-form .form-error.show{display:block}
+  .form-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .form-actions .btn{flex:1 1 220px;justify-content:center;cursor:pointer}
+  .btn.email-btn{border-color:rgba(88,166,255,.55);color:#bcd9ff}
+  .btn.email-btn:hover{border-color:var(--cyan)}
+  .connect-form .form-note{font-size:13.5px;color:var(--dim);margin:16px 0 0;text-align:center;max-width:none}
+  .connect-form .form-status{
+    display:none;font-family:var(--mono);font-size:13px;color:#b7e4c7;
+    margin:14px 0 0;text-align:center;
+  }
+  .connect-form .form-status.show{display:block}
+  .connect-form .form-status a{color:var(--green);text-decoration:underline}
+  .contact-box .contact-or{font-family:var(--mono);font-size:13px;color:var(--dim);margin:0 auto 18px}
   footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--dim)}
   .foot a{color:var(--muted);padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
@@ -227,6 +269,9 @@
     nav.tabs a{border-radius:8px;padding:12px 14px}
     .burger{display:inline-flex;align-items:center;justify-content:center}
     .contact-box{padding:34px 20px}
+    .connect-form-body{padding:20px 16px}
+    .form-row{grid-template-columns:1fr;gap:0}
+    .form-actions .btn{flex-basis:100%}
     section{padding:48px 0}
   }
   @media (prefers-reduced-motion:reduce){
@@ -536,6 +581,38 @@
           Delhi, Gurugram, Noida and Bengaluru. The fastest way to reach me is
           LinkedIn — or take a look at my code on GitHub first.
         </p>
+
+        <form class="connect-form" id="connect-form" novalidate>
+          <div class="window-bar">
+            <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+            <span class="window-title">connect.sh — send me a message</span>
+          </div>
+          <div class="connect-form-body">
+            <div class="form-row">
+              <div class="field">
+                <label for="connect-name"><span class="prompt">$</span> your name <span class="req" aria-hidden="true">*</span></label>
+                <input id="connect-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required />
+              </div>
+              <div class="field">
+                <label for="connect-email"><span class="prompt">$</span> your email <span class="req" aria-hidden="true">*</span></label>
+                <input id="connect-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="connect-message"><span class="prompt">$</span> message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="connect-message" name="message" rows="5" placeholder="Hi Nandni, I saw your portfolio and wanted to talk about…" required></textarea>
+            </div>
+            <p class="form-error" id="connect-error" role="alert"></p>
+            <div class="form-actions">
+              <button class="btn primary" type="submit" name="channel" value="whatsapp">Send on WhatsApp ↗</button>
+              <button class="btn email-btn" type="submit" name="channel" value="email">Send via Email ↗</button>
+            </div>
+            <p class="form-note">Your message opens ready to send in WhatsApp or your mail app — just press send there.</p>
+            <p class="form-status" id="connect-status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <p class="contact-or">// or find me here</p>
         <div class="cta">
           <a class="btn primary" href="https://www.linkedin.com/in/nandni-kumari-a172302a5" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
           <a class="btn" href="resume.pdf" download>Download Resume ↓</a>
@@ -641,6 +718,70 @@
         else { done.push(lineHTML(l)); li++; setTimeout(nextLine, 260); }
       })();
     })();
+  }
+
+  /* connect form: hands the message to WhatsApp or the visitor's mail app */
+  var connectForm = document.getElementById("connect-form");
+  if(connectForm){
+    var nameInput = document.getElementById("connect-name");
+    var emailInput = document.getElementById("connect-email");
+    var messageInput = document.getElementById("connect-message");
+    var formError = document.getElementById("connect-error");
+    var formStatus = document.getElementById("connect-status");
+
+    [nameInput, emailInput, messageInput].forEach(function(input){
+      input.addEventListener("input", function(){
+        input.removeAttribute("aria-invalid");
+        formError.classList.remove("show");
+        formError.textContent = "";
+      });
+    });
+
+    function showError(input, text){
+      input.setAttribute("aria-invalid", "true");
+      formError.textContent = "! " + text;
+      formError.classList.add("show");
+      formStatus.classList.remove("show");
+      formStatus.textContent = "";
+      input.focus();
+    }
+
+    connectForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var channel = (e.submitter && e.submitter.value) || "whatsapp";
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var message = messageInput.value.trim();
+
+      if(!name){ showError(nameInput, "Please enter your name."); return; }
+      if(!email){ showError(emailInput, "Please enter your email."); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        showError(emailInput, "That email doesn't look right — please check it.");
+        return;
+      }
+      if(!message){ showError(messageInput, "Please write a message."); return; }
+
+      var body = "Hi Nandni,\n\n" + message + "\n\n— " + name + "\nEmail: " + email;
+
+      if(channel === "email"){
+        var subject = "Portfolio enquiry from " + name;
+        window.location.href = "mailto:nandni141144149@gmail.com"
+          + "?subject=" + encodeURIComponent(subject)
+          + "&body=" + encodeURIComponent(body);
+        formStatus.textContent = "✓ Opening your mail app with the message ready to send…";
+        formStatus.classList.add("show");
+      } else {
+        var waUrl = "https://wa.me/918198837746?text=" + encodeURIComponent(body);
+        var opened = window.open(waUrl, "_blank", "noopener");
+        if(opened){
+          formStatus.textContent = "✓ Opening WhatsApp with your message ready to send…";
+        } else {
+          formStatus.innerHTML = '✓ Your message is ready — <a href="' + waUrl
+            + '" target="_blank" rel="noopener">tap here to open WhatsApp</a>.';
+        }
+        formStatus.classList.add("show");
+      }
+    });
   }
 
   /* scroll reveal */
